@@ -1,10 +1,7 @@
 package com.example.SpringEcom.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,9 +23,18 @@ public class Product {
     private BigDecimal price;
     private String description;
     private String category;
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-mm-yyyy")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     private Date releaseDate;
     private Boolean productAvailable;
-    private int StockQuantity;
+    private int stockQuantity;
+
+    private String imageName;
+    private String imageType;
+    @Lob //for large objects
+    private byte[] imageData;
+
+    public Product(int id){
+        this.id=id;
+    }
 
 }
