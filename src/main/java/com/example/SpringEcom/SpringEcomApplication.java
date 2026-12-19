@@ -7,7 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SpringEcomApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SpringEcomApplication.class, args);
+
+        SpringApplication.run(SpringEcomApplication.class, args);
 	}
 
 }

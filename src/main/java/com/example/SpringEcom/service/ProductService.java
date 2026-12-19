@@ -27,10 +27,19 @@ public class ProductService {
         return repo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product Not Found "+id));
     }
 
-    public Product addproduct(Product product, MultipartFile imageFile) throws IOException {
+    public Product addOrUpdateProduct(Product product, MultipartFile imageFile) throws IOException {
         product.setImageName(imageFile.getOriginalFilename());
         product.setImageType(imageFile.getContentType());
         product.setImageData(imageFile.getBytes());
         return repo.save(product);
+    }
+
+
+    public void deleteById(int id) {
+        repo.deleteById(id);
+    }
+
+    public List<Product> searchProduct(String keyword) {
+        return repo.searchProduct(keyword);
     }
 }

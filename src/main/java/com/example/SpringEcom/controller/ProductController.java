@@ -41,13 +41,49 @@ public class ProductController {
     }
 
     @PostMapping("/product") //to upload an image of the product
-    public ResponseEntity<?> addProduct(@RequestPart Product product, @RequestPart MultipartFile imageFile ){
+    public ResponseEntity<?> addOrUpdateProduct(@RequestPart Product product, @RequestPart MultipartFile imageFile ){
         try{
-            Product savedProduct = service.addproduct(product, imageFile);
+            Product savedProduct = service.addOrUpdateProduct(product, imageFile);
             return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
         }
         catch(IOException e){
             return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PutMapping("/product/{id}")
+    public ResponseEntity<?> addOrUpdateProductById(@PathVariable int id, @RequestPart Product product, @RequestPart MultipartFile imageFile)
+    {
+        try{
+            Product updatedProduct = service.addOrUpdateProduct(product, imageFile);
+            return new ResponseEntity<>(updatedProduct, HttpStatus.OK);
+        }
+        catch(Exception e){
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @DeleteMapping("/product/{id}")
+    public ResponseEntity<?> deleteById(@PathVariable int id){
+        Product deletedProduct=service.getProductById(id);
+        if(deletedProduct!=null)
+        {
+            service.deleteById(id);
+            return new ResponseEntity<>(deletedProduct, HttpStatus.OK);
+        }
+        else{
+            return new ResponseEntity<>("product not found", HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @GetMapping("/products/search")
+    public ResponseEntity<List<Product>> searchProduct(@RequestParam String keyword){
+        List<Product> product=service.searchProduct(keyword);
+        try{
+            return new ResponseEntity<>(product, HttpStatus.OK);
+        }
+        catch(Exception e){
+            return new ResponseEntity<>(product, HttpStatus.BAD_REQUEST);
         }
     }
 
